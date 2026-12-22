@@ -1,0 +1,30 @@
+[project]
+name = "tutor-contrib-learning-paths"
+description = "Learning Paths MFE and header link plugin for Tutor"
+authors = [{ name = "Abstract Technology" }, { email = "info@abstract-technology.de" }]
+license = { text = "AGPL-3.0-only" }
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">= 3.9"
+dependencies = [
+    "tutor>=20.0.0,<23.0.0",
+    "tutor-mfe",
+    "importlib_resources",
+]
+dynamic = ["version"]
+
+[tool.hatch.version]
+path = "tutor_learning_paths/__about__.py"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tutor_learning_paths"]
+
+[tool.hatch.build.targets.sdist]
+strict-naming = false
+include = ["/tutor_learning_paths"]
+
+[project.entry-points."tutor.plugin.v1"]
+learning-paths = "tutor_learning_paths.plugin"

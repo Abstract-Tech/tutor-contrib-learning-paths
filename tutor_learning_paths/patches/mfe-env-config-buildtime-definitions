@@ -1,0 +1,18 @@
+const learningPathsUrl = () => {
+  const { LEARNING_PATH_URL, LMS_BASE_URL } = getConfig();
+  return LEARNING_PATH_URL || `${LMS_BASE_URL}/learning-paths/`;
+};
+// The header link is switched on per site with LEARNING_PATHS_HEADER_LINK (MFE_CONFIG), so a theme that
+// already ships its own link (demo's Indigo) can keep it off and avoid a duplicate.
+const learningPathsHeaderLinkEnabled = () => [true, 'true'].includes(getConfig().LEARNING_PATHS_HEADER_LINK);
+const LearningPathsNavLink = () => (
+  learningPathsHeaderLinkEnabled() ? <a className="nav-link" href={learningPathsUrl()}>Learning paths</a> : null
+);
+const LearningPathsNavButton = () => (
+  learningPathsHeaderLinkEnabled()
+    ? <a className="btn btn-outline-primary ml-2 align-self-center" href={learningPathsUrl()}>Learning paths</a>
+    : null
+);
+const LearningPathsMenuItem = () => (
+  learningPathsHeaderLinkEnabled() ? <a className="dropdown-item" href={learningPathsUrl()}>Learning paths</a> : null
+);

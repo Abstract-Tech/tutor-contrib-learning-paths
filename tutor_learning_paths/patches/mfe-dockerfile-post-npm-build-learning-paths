@@ -1,0 +1,5 @@
+# The Learning Paths repository is a legacy MFE and does not include the standard favicon link in its
+# public HTML template. Inject the same LMS-hosted, branded favicon used by the other MFEs.
+RUN if [ -f dist/index.html ] && ! grep -q 'rel="icon"' dist/index.html; then \
+    sed -i 's#</head>#<link rel="icon" href="{% if ENABLE_HTTPS %}https{% else %}http{% endif %}://{{ LMS_HOST }}/static/indigo/images/favicon.ico" type="image/x-icon"></head>#' dist/index.html; \
+fi
